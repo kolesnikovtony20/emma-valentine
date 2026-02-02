@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Emma 💜 My Valentine</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: linear-gradient(180deg, #2a0a3d, #4b1b6a, #7b2cbf);
+      color: #fff;
+      display: flex;
+      justify-content: center;
+      overflow-x: hidden;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 420px;
+      padding: 1.2rem;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.12);
+      backdrop-filter: blur(12px);
+      border-radius: 26px;
+      padding: 1.6rem 1.4rem 2.2rem;
+      box-shadow: 0 25px 50px rgba(0,0,0,0.35);
+      text-align: center;
+      position: relative;
+    }
+
+    h1 {
+      font-size: 1.7rem;
+      margin: 0.6rem 0 0.8rem;
+      line-height: 1.25;
+    }
+
+    p {
+      font-size: 1rem;
+      line-height: 1.55;
+      margin-bottom: 1.1rem;
+    }
+
+    .nickname {
+      font-weight: 700;
+      color: #f3c4ff;
+    }
+
+    /* Carousel */
+    .carousel {
+      position: relative;
+      margin: 1.1rem 0 1.4rem;
+      overflow: hidden;
+      border-radius: 18px;
+    }
+
+    .carousel-track {
+      display: flex;
+      transition: transform 0.4s ease;
+    }
+
+    .carousel img {
+      width: 100%;
+      flex-shrink: 0;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+    }
+
+    .dots {
+      display: flex;
+      justify-content: center;
+      gap: 0.4rem;
+      margin-top: 0.5rem;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.4);
+    }
+
+    .dot.active {
+      background: #f3c4ff;
+    }
+
+    .buttons {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      margin-top: 1.6rem;
+    }
+
+    button {
+      border: none;
+      padding: 0.9rem 1.6rem;
+      font-size: 1.05rem;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 22px rgba(0,0,0,0.4);
+    }
+
+    #yesBtn {
+      background: linear-gradient(135deg, #ff7ac8, #c77dff);
+      color: #fff;
+    }
+
+    #noBtn {
+      position: absolute;
+      background: rgba(255,255,255,0.65);
+      color: #3a1c71;
+      right: -12px;
+    }
+
+    .hidden { display: none; }
+
+    .celebrate {
+      margin-top: 1.4rem;
+      font-size: 1.05rem;
+      line-height: 1.6;
+      animation: pop 0.7s ease-out forwards;
+    }
+
+    @keyframes pop {
+      from { transform: scale(0.6); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .heart {
+      position: fixed;
+      font-size: 1.4rem;
+      animation: floatUp 3.2s linear forwards;
+      pointer-events: none;
+    }
+
+    @keyframes floatUp {
+      from { transform: translateY(0); opacity: 1; }
+      to { transform: translateY(-160px); opacity: 0; }
+    }
+
+    /* Vampire easter egg */
+    body.vampire {
+      background: radial-gradient(circle at top, #0b0014, #1a002b, #2a0a3d);
+    }
+
+    body.vampire::after {
+      content: "🦇";
+      position: fixed;
+      top: 12px;
+      right: 16px;
+      font-size: 1.4rem;
+      opacity: 0.8;
+      cursor: pointer;
+    }
+
+    .music-toggle {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      background: rgba(255,255,255,0.25);
+      border-radius: 999px;
+      padding: 0.55rem 0.8rem;
+      font-size: 0.9rem;
+      backdrop-filter: blur(6px);
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <audio id="bgMusic" loop>
+    <source src="music.mp3" type="audio/mpeg" />
+  </audio>
+
+  <div class="container">
+    <div class="card">
+      <h1>Emma 💜</h1>
+      <p>
+        You are my <span class="nickname">beautiful, Japanese, perfect, sexy, vampire soulmate</span>.
+        You are my everything.
+      </p>
+
+      <p>So… can we add one more thing to that?</p>
+
+      <h1>Will you be my Valentine? 💘</h1>
+
+      <div class="carousel" id="carousel">
+        <div class="carousel-track" id="track">
+          <img src="IMG_7318.jpg" alt="Us" />
+          <img src="IMG_7420.jpg" alt="Us" />
+          <img src="IMG_7453.jpg" alt="Us" />
+          <img src="IMG_8178.jpg" alt="Us" />
+          <img src="IMG_8201.jpg" alt="Us" />
+          <img src="IMG_8263.jpg" alt="Us" />
+        </div>
+      </div>
+      <div class="dots" id="dots"></div>
+
+      <div class="buttons">
+        <button id="yesBtn">A love like no other. Together, forever. Soulmates. 💜</button>
+        <button id="noBtn">No 🙈</button>
+      </div>
+
+      <div id="result" class="hidden celebrate"></div>
+    </div>
+  </div>
+
+  <div class="music-toggle" id="musicToggle">♪ music</div>
+
+  <script>
+    const noBtn = document.getElementById('noBtn');
+    const yesBtn = document.getElementById('yesBtn');
+    const result = document.getElementById('result');
+    const music = document.getElementById('bgMusic');
+    const musicToggle = document.getElementById('musicToggle');
+
+    // Music
+    let playing = false;
+    musicToggle.onclick = () => {
+      if (!playing) { music.play(); musicToggle.textContent = '❚❚ music'; }
+      else { music.pause(); musicToggle.textContent = '♪ music'; }
+      playing = !playing;
+    };
+
+    // No button dodge
+    noBtn.addEventListener('mouseover', () => {
+      const x = Math.random() * 180 - 90;
+      const y = Math.random() * 180 - 90;
+      noBtn.style.transform = `translate(${x}px, ${y}px)`;
+    });
+
+    // Yes click
+    yesBtn.addEventListener('click', () => {
+      result.innerHTML = `Emma,<br><br>
+      Every day with you feels like a promise I never knew I was allowed to dream of. And right now, my heart is overflowing with excitement knowing I get to come to Tokyo and spend an entire month by your side — waking up together, exploring the city, sharing quiet moments, laughter, and creating beautiful memories that will stay with us forever.<br><br>
+      Being with you makes the world feel softer and brighter. You inspire me, ground me, and remind me what love is supposed to feel like — safe, passionate, playful, and deep. Thank you for choosing me, for loving me the way you do, and for being my heart, my home, and my future.<br><br>
+      I don’t just want this Valentine’s Day with you. I want a lifetime of days, memories, adventures, and love — all with you.<br><br>
+      Forever yours,<br>
+      <strong>Your man, Tony</strong> 💜`;
+      result.classList.remove('hidden');
+      document.querySelector('.buttons').classList.add('hidden');
+      makeHearts();
+      music.play(); playing = true; musicToggle.textContent = '❚❚ music';
+    });
+
+    function makeHearts() {
+      for (let i = 0; i < 28; i++) {
+        const heart = document.createElement('div');
+        heart.className = 'heart';
+        heart.textContent = '💜';
+        heart.style.left = Math.random() * window.innerWidth + 'px';
+        heart.style.bottom = '20px';
+        heart.style.fontSize = Math.random() * 18 + 14 + 'px';
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 3200);
+      }
+    }
+
+    // Carousel
+    const track = document.getElementById('track');
+    const dotsContainer = document.getElementById('dots');
+    const slides = track.children;
+    let index = 0;
+
+    for (let i = 0; i < slides.length; i++) {
+      const dot = document.createElement('div');
+      dot.className = 'dot' + (i === 0 ? ' active' : '');
+      dotsContainer.appendChild(dot);
+    }
+
+    let startX = 0;
+    track.addEventListener('touchstart', e => startX = e.touches[0].clientX);
+    track.addEventListener('touchend', e => {
+      const endX = e.changedTouches[0].clientX;
+      if (startX - endX > 50) index = Math.min(index + 1, slides.length - 1);
+      if (endX - startX > 50) index = Math.max(index - 1, 0);
+      updateCarousel();
+    });
+
+    function updateCarousel() {
+      track.style.transform = `translateX(-${index * 100}%)`;
+      document.querySelectorAll('.dot').forEach((d,i)=>d.classList.toggle('active', i===index));
+    }
+
+    // Vampire easter egg at night
+    const hour = new Date().getHours();
+    if (hour >= 21 || hour <= 5) document.body.classList.add('vampire');
+
+    // Hidden I love you on bat tap
+    document.addEventListener('click', e => {
+      if (e.target && e.target.textContent === '🦇') {
+        const msg = document.createElement('div');
+        msg.textContent = 'I love you ❤️';
+        msg.style.position = 'fixed';
+        msg.style.top = '50px';
+        msg.style.right = '20px';
+        msg.style.background = 'rgba(0,0,0,0.6)';
+        msg.style.padding = '0.5rem 0.8rem';
+        msg.style.borderRadius = '12px';
+        msg.style.fontSize = '0.9rem';
+        msg.style.zIndex = '999';
+        document.body.appendChild(msg);
+        setTimeout(() => msg.remove(), 2200);
+      }
+    });
+  </script>
+</body>
+</html>
